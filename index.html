@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Modern blog website with articles on technology, lifestyle, and more">
+    <meta name="keywords" content="blog, articles, technology, lifestyle, web development">
+    <title>Modern Blog - Latest Articles & Stories</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="light">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">✍️ ModernBlog</a>
+            
+            <div class="nav-center">
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="nav-link active">Home</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="nav-link">Categories ▾</a>
+                        <div class="dropdown-menu">
+                            <a href="#" data-category="technology">Technology</a>
+                            <a href="#" data-category="lifestyle">Lifestyle</a>
+                            <a href="#" data-category="travel">Travel</a>
+                            <a href="#" data-category="food">Food</a>
+                        </div>
+                    </li>
+                    <li><a href="#" class="nav-link" id="adminLink">Admin</a></li>
+                </ul>
+                
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search articles...">
+                    <button id="searchBtn">🔍</button>
+                </div>
+            </div>
+            
+            <div class="nav-right">
+                <button class="theme-toggle" id="themeToggle">🌙</button>
+                <button class="mobile-toggle" id="mobileToggle">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Blog Grid -->
+            <section class="blog-section">
+                <div class="section-header">
+                    <h1>Latest Articles</h1>
+                    <select id="sortSelect" class="sort-select">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                    </select>
+                </div>
+                
+                <div class="blog-grid" id="blogGrid">
+                    <!-- Blog posts will be dynamically added here -->
+                </div>
+                
+                <button class="load-more-btn" id="loadMoreBtn">Load More</button>
+            </section>
+
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <!-- Recent Posts -->
+                <div class="sidebar-widget">
+                    <h3>Recent Posts</h3>
+                    <div class="recent-posts" id="recentPosts"></div>
+                </div>
+
+                <!-- Popular Posts -->
+                <div class="sidebar-widget">
+                    <h3>Popular Posts</h3>
+                    <div class="popular-posts" id="popularPosts"></div>
+                </div>
+
+                <!-- Categories -->
+                <div class="sidebar-widget">
+                    <h3>Categories</h3>
+                    <div class="categories-list">
+                        <a href="#" data-category="all" class="category-item active">All Posts</a>
+                        <a href="#" data-category="technology" class="category-item">Technology</a>
+                        <a href="#" data-category="lifestyle" class="category-item">Lifestyle</a>
+                        <a href="#" data-category="travel" class="category-item">Travel</a>
+                        <a href="#" data-category="food" class="category-item">Food</a>
+                    </div>
+                </div>
+
+                <!-- Newsletter -->
+                <div class="sidebar-widget newsletter">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to get latest articles</p>
+                    <form id="newsletterForm">
+                        <input type="email" placeholder="Your email" required>
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About ModernBlog</h4>
+                <p>A modern blog platform sharing insights on technology, lifestyle, and more.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="#">About</a>
+                <a href="#">Contact</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#" aria-label="Twitter">🐦</a>
+                    <a href="#" aria-label="Facebook">📘</a>
+                    <a href="#" aria-label="Instagram">📷</a>
+                    <a href="#" aria-label="LinkedIn">💼</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 ModernBlog. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Admin Modal -->
+    <div class="modal hidden" id="adminModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Post</h2>
+                <button class="close-btn" id="closeModal">✕</button>
+            </div>
+            <form id="postForm">
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" id="postTitle" required>
+                </div>
+                <div class="form-group">
+                    <label>Author</label>
+                    <input type="text" id="postAuthor" required>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="postCategory" required>
+                        <option value="technology">Technology</option>
+                        <option value="lifestyle">Lifestyle</option>
+                        <option value="travel">Travel</option>
+                        <option value="food">Food</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Image URL</label>
+                    <input type="url" id="postImage" required>
+                </div>
+                <div class="form-group">
+                    <label>Excerpt</label>
+                    <textarea id="postExcerpt" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Content</label>
+                    <textarea id="postContent" rows="8" required></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-delete" id="deletePostBtn">Delete</button>
+                    <button type="submit" class="btn-save">Save Post</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
